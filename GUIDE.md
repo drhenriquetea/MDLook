@@ -64,7 +64,11 @@ Write `[TOC]` (or `[toc]`) alone on its own line to insert an auto-generated, co
 ![alt text](image-url.png)
 ```
 
-Bare URLs auto-link automatically: `https://example.com` becomes a clickable link.
+To set how wide a picture is drawn, add a bar and a number of pixels after its name: `![alt text|300](image-url.png)`. The height follows in proportion. Other Markdown programs ignore the number and show the picture at its own size. Inside a table, write the bar as `\|`.
+
+To give a picture a caption, put the text in quotes after its address: `![alt text](image-url.png "Cover of *Outrageous* (1989)")`. The caption is drawn under the picture, centred and as wide as the picture, and takes bold, italic, colour, code and links. Other Markdown programs show that text as a tooltip instead.
+
+Bare URLs auto-link automatically: `https://example.com` becomes a clickable link. A comma, a full stop or a closing bracket right after the address stays outside the link, and an address written as `<https://example.com>` is shown without the angle brackets.
 
 Relative paths resolve against the folder the document is in, so `![](photo.png)` shows an image stored beside the file, and `[notes](notes.md)` opens that document in MDLook. Links to other file types open in whatever app Windows uses for them.
 
@@ -129,6 +133,16 @@ ___
 
 Tables render with styled headers, alternating row backgrounds, and horizontal scroll on narrow screens.
 
+A row is one line, so a line break inside a cell is written as `<br>`. Each line of such a cell stays whole, and the column widens to fit the longest one:
+
+```
+| Year | Charts |
+|------|--------|
+| 1999 | US: #57<br>UK: #7<br>US Catalog Album Sales: #18 |
+```
+
+A bar inside inline code stays in the cell: `` `|foo|=bar` `` is one cell, not three. GitHub and some other programs split the cell there anyway; for a file that has to look the same everywhere, write the bar as `\|`.
+
 ### Code Blocks
 
 ````
@@ -160,6 +174,8 @@ Renders as visual diagrams via Mermaid.js. Supports flowcharts (`graph`), sequen
 ```
 The formula $E = mc^2$ is well known.
 ```
+
+Prices stay text: a `$` followed by a space, or a closing `$` followed by a digit, does not start or end a formula, so `US$ 20` and `$5 and $10` read as written.
 
 **Block math** — wrap with `$$` on separate lines:
 ```
@@ -216,6 +232,8 @@ Any `#hex` code in text auto-renders a small colored square inline before the co
 The accent color is #c96442 and the background is #f5f4f0.
 ```
 
+A number like `#122` is also a valid colour code, so it gets a swatch too. Put a backslash in front, `\#122`, and it stays plain text.
+
 ### Footnotes
 
 **Reference in text** — use `[^id]` where id is a number or name:
@@ -238,7 +256,10 @@ Prefix with backslash to render literally:
 \*not italic\*
 \# not a heading
 \[not a link\]
+\<not a tag\>
 ```
+
+Inside inline code nothing needs escaping: `` `<table>` `` shows the text `<table>`, and a backslash in code stays as written.
 
 ---
 
@@ -310,11 +331,13 @@ It scales the text everywhere together: the document, the toolbar, the outline a
 
 ### Dark / Light Theme
 
-Click the **🌙/☀️** button in the top bar to toggle themes. All colors — including color tokens, Mermaid diagrams, code blocks, and UI elements — adapt automatically.
+Click the **🌙/☀️** button in the top bar to toggle themes. All colors — including color tokens, Mermaid diagrams, code blocks, and UI elements — adapt automatically. The theme you pick is remembered for every document, and so is the reading width (wide or narrow, `Ctrl+Shift+W`).
 
 ### Drag & Drop Images
 
-In Edit mode, drag an image file onto the editor to insert a `![filename](data:...)` block with the image embedded as base64.
+In Edit mode, drag an image file onto the editor, or paste an image from the clipboard, to embed it in the document. The file carries the picture inside itself (as base64 text), so it does not depend on a path and travels with the document.
+
+The editor does not show that long block of text. It shows a short marker instead, such as `![photo.png](embedded-image-1)`. Move the marker to move the picture, delete it to remove the picture. Text copied out of the editor takes the real picture along. The Source tab shows the file exactly as it is on disk.
 
 ### Export HTML
 
@@ -362,7 +385,7 @@ MDLook watches the open file. If it changes in another app, the document reloads
 
 **Recent files:** Beyond the menu beside **Open**, right-clicking the MDLook icon on the taskbar shows the same list in Windows' own jump list.
 
-**One window per document:** Each file opens in its own window and remembers its size, position and maximized state. Opening a file that is already open brings that window to the front instead of duplicating it.
+**One window per document:** Each file opens in its own window and remembers its size, position and maximized state. Opening a file that is already open brings that window to the front instead of duplicating it. A document opened for the first time comes up maximized; to have it open at the size and place of the last window you moved instead, switch **Where a document opens the first time** to **Last window** in the Help panel.
 
 **Settings:** The portable copy keeps its settings in a file beside `MDLook.exe`, so a folder on a USB stick carries them with it and leaves nothing behind.
 
