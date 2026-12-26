@@ -351,7 +351,7 @@ This is different from **Export HTML**, which writes a complete web page with st
 
 ### Print and PDF
 
-`Ctrl+P` (or **Export → Print / PDF**) opens the print dialog. Floating controls, the toolbar and the outline are left out of the printed page.
+`Ctrl+P` (or **Export → Print / PDF**) opens the print dialog. Every tab prints the finished document as it stands, unsaved edits included, in the light colours even when the dark theme is on. Floating controls, the toolbar and the outline are left out of the printed page.
 
 ### Zen Mode
 
